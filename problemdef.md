@@ -1,0 +1,1 @@
+A task manager that allows users to create, manage, track and organize their daily activities
