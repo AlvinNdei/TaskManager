@@ -1,0 +1,6 @@
+print("\n=========Task Manager CLI==========")
+print("Choose your operation:")
+print("1. Add your task")
+print("2. Update task")
+print("3. ")
+print()
