@@ -1,4 +1,9 @@
-tasks=[]# a list for the tasks
+import json #storage for our data
+
+# tasks={''' 
+# '''}# a list for the tasks
+# data=json.loads(tasks)
+tasks=[]
 while True:
     print("\n=========Task Manager CLI==========")
     print("Choose your operation:")
@@ -44,6 +49,4 @@ while True:
         print("Thank you for using Task Manager!")
         break
     else:
-        print("Invalid choice!")
-
-    
+        print("Invalid choice!")   
