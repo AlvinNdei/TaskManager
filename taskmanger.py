@@ -3,7 +3,7 @@ while True:
     print("\n=========Task Manager CLI==========")
     print("Choose your operation:")
     print("1. Add a task")
-    print("2. Update task")
+    print("2. View my tasks")
     print("3. Manage task")
     print("4. Exit")
 
@@ -15,7 +15,8 @@ while True:
             print(tasks)
         add()
     elif choice =="2":
-        print()
+        for task in tasks:
+            print(task)
     elif choice=="3":
         def manage():
             print("=====Choose your operation=====")
