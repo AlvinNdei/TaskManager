@@ -15,20 +15,25 @@ while True:
             print(tasks)
         add()
     elif choice =="2":
-        def update():
+        print()
+    elif choice=="3":
+        def manage():
             print("=====Choose your operation=====")
             print("1. Edit Task")
             print("2. Delete Task")
             choice2 = input("Enter choice: ")
             if choice2 =="1":
-                print("Updating task")
+                def edit():
+                    print("Edit")
             elif choice2=="2":
-                print("Deleting task")
+                def delete():
+                    indexx=int(input("Enter the index of the item you want to delete: ") )
+                    tasks.pop(indexx)
+                    print(tasks)
+                delete()
             else:
                 print("Invalid choice!")
-        update()
-    elif choice=="3":
-        print("You choose 3")
+        manage()
     elif choice=="4":
         print("Thank you for using Task Manager!")
         break
