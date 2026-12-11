@@ -24,11 +24,16 @@ while True:
             choice2 = input("Enter choice: ")
             if choice2 =="1":
                 def edit():
-                    print("Edit")
+                    print(tasks)
+                    index1=int(input("Specify index of the element you want to edit: "))
+                    tasks[index1]=input("Update the task to: ")
+                edit()
             elif choice2=="2":
                 def delete():
+                    print(tasks)
                     indexx=int(input("Enter the index of the item you want to delete: ") )
                     tasks.pop(indexx)
+                    print("Updated task list is as follows:")
                     print(tasks)
                 delete()
             else:
