@@ -1,5 +1,5 @@
-import json
-import os
+import json# to store our data
+import os#to acheck whether there is an existing file in the system
 
 FILE_NAME = "tasks.json"
 
@@ -19,7 +19,7 @@ def save_tasks():
     with open(FILE_NAME, "w") as file:
         json.dump(tasks, file, indent=4)
 
-
+#our main program
 while True:
     print("\n=========Task Manager CLI==========")
     print("Choose your operation:")
@@ -42,7 +42,6 @@ while True:
                 print(tasks)
             else:
                 print("Task cannot be empty!")
-
         add()
 
     elif choice == "2":
@@ -88,7 +87,6 @@ while True:
 
                     except ValueError:
                         print("Please enter a valid number.")
-
                 edit()
 
             elif choice2 == "2":
@@ -110,12 +108,10 @@ while True:
 
                     except ValueError:
                         print("Please enter a valid number.")
-
                 delete()
 
             else:
                 print("Invalid choice!")
-
         manage()
 
     elif choice == "4":
