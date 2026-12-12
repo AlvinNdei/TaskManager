@@ -1,7 +1,7 @@
 import json# to store our data
 import os#to acheck whether there is an existing file in the system
 
-FILE_NAME = "tasks.json"
+FILE_NAME = "tasks.json"#creates a json file in your project folder
 
 tasks = []
 
@@ -18,6 +18,8 @@ if os.path.exists(FILE_NAME):
 def save_tasks():
     with open(FILE_NAME, "w") as file:
         json.dump(tasks, file, indent=4)
+        print("Tasks saved successfully!")
+        print("File location:", os.path.abspath(FILE_NAME))
 
 #our main program
 while True:
