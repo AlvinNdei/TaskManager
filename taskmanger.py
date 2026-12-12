@@ -1,22 +1,25 @@
-import json #storage for our data
-import os #for checking whether the storage file exists when we load the program
+import json
+import os
 
-FILE_NAME="tasks.json"#json file storage
+FILE_NAME = "tasks.json"
 
-tasks=[]
+tasks = []
+
+# Load previously saved tasks
 if os.path.exists(FILE_NAME):
     try:
-        with open(FILE_NAME,"r") as file:
-            tasks=json.load(file)
+        with open(FILE_NAME, "r") as file:
+            tasks = json.load(file)
     except json.JSONDecodeError:
-        tasks=[]
-    else:
-        tasks=[]
+        tasks = []
 
+
+# Function to save tasks
 def save_tasks():
-    with open(FILE_NAME,"w") as file:
+    with open(FILE_NAME, "w") as file:
         json.dump(tasks, file, indent=4)
-        
+
+
 while True:
     print("\n=========Task Manager CLI==========")
     print("Choose your operation:")
@@ -25,48 +28,99 @@ while True:
     print("3. Manage task")
     print("4. Exit")
 
-    choice=input("Enter your choice: ")
+    choice = input("Enter your choice: ")
+
     if choice == "1":
+
         def add():
-            tasks.append(input("Input your task: "))
-            save_tasks()
-            print("Your current task list is as follows:")
-            print(tasks)
+            task = input("Input your task: ").strip()
+
+            if task:
+                tasks.append(task)
+                save_tasks()
+                print("Your current task list is as follows:")
+                print(tasks)
+            else:
+                print("Task cannot be empty!")
+
         add()
-    elif choice =="2":
+
+    elif choice == "2":
+
         if not tasks:
             print("You have no tasks.")
         else:
             for index, task in enumerate(tasks):
                 print(f"{index}: {task}")
-    elif choice=="3":
+
+    elif choice == "3":
+
         def manage():
+            if not tasks:
+                print("You have no tasks to manage.")
+                return
+
             print("=====Choose your operation=====")
             print("1. Edit Task")
             print("2. Delete Task")
+
             choice2 = input("Enter choice: ")
-            if choice2 =="1":
+
+            if choice2 == "1":
+
                 def edit():
                     print(tasks)
-                    index1=int(input("Specify index of the element you want to edit: "))
-                    tasks[index1]=input("Update the task to: ")
-                    save_tasks()
-                    print("Task succesfully updated!")
+
+                    try:
+                        index1 = int(input("Specify index of the element you want to edit: "))
+
+                        if 0 <= index1 < len(tasks):
+                            new_task = input("Update the task to: ").strip()
+
+                            if new_task:
+                                tasks[index1] = new_task
+                                save_tasks()
+                                print("Task successfully updated!")
+                            else:
+                                print("Task cannot be empty!")
+                        else:
+                            print("Invalid index!")
+
+                    except ValueError:
+                        print("Please enter a valid number.")
+
                 edit()
-            elif choice2=="2":
+
+            elif choice2 == "2":
+
                 def delete():
                     print(tasks)
-                    indexx=int(input("Enter the index of the item you want to delete: ") )
-                    tasks.pop(indexx)
-                    save_tasks()
-                    print("Updated task list is as follows:")
-                    print(tasks)
+
+                    try:
+                        indexx = int(input("Enter the index of the item you want to delete: "))
+
+                        if 0 <= indexx < len(tasks):
+                            tasks.pop(indexx)
+                            save_tasks()
+
+                            print("Updated task list is as follows:")
+                            print(tasks)
+                        else:
+                            print("Invalid index!")
+
+                    except ValueError:
+                        print("Please enter a valid number.")
+
                 delete()
+
             else:
                 print("Invalid choice!")
+
         manage()
-    elif choice=="4":
+
+    elif choice == "4":
         print("Thank you for using Task Manager!")
         break
+
     else:
-        print("Invalid choice!")   
+        print("Invalid choice!")
